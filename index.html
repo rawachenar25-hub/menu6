@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>The Artist Club | Kurdish & International Cuisine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s;
+    }
+
+    :root {
+      --bg-body: #121212;
+      --bg-surface: #1e1e1edd;
+      --bg-card: #2c2c2c;
+      --text-primary: #f0ede8;
+      --text-secondary: #cfcdc4;
+      --accent: #e07a42;
+      --accent-hover: #c25b2e;
+      --border: #3e3a35;
+      --navbar-bg: #1f1b17;
+      --footer-bg: #1e1915;
+      --category-btn: #2a2622;
+      --category-btn-active: #e07a42;
+      --admin-panel: #25201c;
+      --subfilter-bg: #2f2a24;
+      --shadow: 0 12px 28px rgba(0,0,0,0.4);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-image: url('https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center 30%;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .main-overlay {
+      background-color: var(--bg-surface);
+      backdrop-filter: blur(3px);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem;
+    }
+
+    .navbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      background: var(--navbar-bg);
+      padding: 1rem 1.5rem;
+      border-radius: 48px;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .logo { justify-self: start; }
+    .controls { justify-self: center; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .navbar-spacer { justify-self: end; width: 0; }
+
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), #b85c1a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo p { font-size: 0.7rem; color: var(--text-secondary); }
+
+    .lang-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+    .lang-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+    .lang-btn:hover { transform: translateY(-2px); background: var(--accent); color: white; }
+
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.5rem 0 1rem;
+    }
+    .cat-btn {
+      background: var(--category-btn);
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+    .cat-btn.active, .cat-btn:hover { background: var(--accent); color: white; }
+
+    .sub-filter-container {
+      margin: 0.5rem 0 1.5rem;
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .sub-filter-container.show { display: flex; }
+    .sub-btn {
+      background: var(--subfilter-bg);
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .sub-btn.active { background: var(--accent); color: white; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin: 1.5rem 0;
+    }
+    .menu-card {
+      background: var(--bg-card);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease;
+    }
+    .menu-card:hover { transform: translateY(-6px); }
+    .card-img { width: 100%; height: 170px; object-fit: cover; background: #d9c5ae; }
+    .card-content { padding: 1rem; }
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .price { color: var(--accent); font-weight: 800; }
+    .desc { font-size: 0.85rem; color: var(--text-secondary); margin: 0.5rem 0; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      align-items: center;
+    }
+    .category-badge, .size-badge {
+      background: var(--category-btn);
+      border-radius: 40px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    .size-badge { background: var(--accent); color: white; }
+    .admin-delete {
+      background: #aa2e2e;
+      border: none;
+      color: white;
+      border-radius: 30px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      margin-top: 0.6rem;
+      display: inline-block;
+    }
+
+    .admin-panel {
+      background: var(--admin-panel);
+      border-radius: 32px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border: 1px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+    .language-section {
+      background: var(--bg-surface);
+      border-radius: 24px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+    }
+    .price-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .price-row .form-group { flex: 1; margin-bottom: 0; }
+    .btn-primary {
+      background: var(--accent);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .btn-secondary {
+      background: #4a6e8c;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      margin-right: 0.5rem;
+    }
+    .logout-btn { background: #6c4e3e; margin-left: 0; }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1.2rem;
+      background: var(--footer-bg);
+      border-radius: 40px;
+      font-size: 0.75rem;
+    }
+
+    .secret-admin-btn {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      background: rgba(0,0,0,0.2);
+      color: var(--text-primary);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.4;
+    }
+    .secret-admin-btn:hover { opacity: 1; background: var(--accent); color: white; }
+
+    .login-modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-card {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: 40px;
+      width: 90%;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .navbar { grid-template-columns: 1fr; gap: 0.5rem; text-align: center; }
+      .logo { justify-self: center; }
+      .controls { justify-self: center; }
+      .navbar-spacer { display: none; }
+      .logo h1 { font-size: 1.4rem; }
+      .cat-btn, .lang-btn { font-size: 0.75rem; padding: 0.4rem 0.9rem; }
+    }
+    i { margin-right: 5px; }
+  </style>
+</head>
+<body>
+<div class="main-overlay">
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">
+        <h1>🎨 THE ARTIST CLUB</h1>
+        <p data-i18n="tagline">Kurdish Flavors • Grill • Premium Spirits</p>
+      </div>
+      <div class="controls">
+        <div class="lang-switch">
+          <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+          <button class="lang-btn" data-lang="ku">🏴󠁧󠁢󠁫󠁤󠁿 KU</button>
+        </div>
+      </div>
+      <div class="navbar-spacer"></div>
+    </div>
+
+    <div class="category-filters" id="categoryFilters"></div>
+    <div id="subFilterContainer" class="sub-filter-container">
+      <button class="sub-btn active" data-size="all">All</button>
+      <button class="sub-btn" data-size="quarter">¼ Bottle</button>
+      <button class="sub-btn" data-size="full">Full Bottle</button>
+    </div>
+
+    <div id="menuContainer" class="menu-grid"></div>
+
+    <div id="adminPanel" style="display: none;" class="admin-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <h2><i class="fas fa-crown"></i> <span data-i18n="admin_panel">Owner Panel</span></h2>
+        <button id="logoutAdminBtn" class="btn-primary logout-btn"><i class="fas fa-sign-out-alt"></i> <span data-i18n="logout">Logout</span></button>
+      </div>
+      <div style="margin-bottom: 1rem;">
+        <button id="exportMenuBtn" class="btn-secondary"><i class="fas fa-download"></i> Export Menu</button>
+        <button id="importMenuBtn" class="btn-secondary"><i class="fas fa-upload"></i> Import Menu</button>
+        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+      </div>
+      <h3 data-i18n="add_new_item">➕ Add New Item</h3>
+      <div class="form-group"><select id="itemCategory"></select></div>
+      <div class="language-section">
+        <h4>🇺🇸 English</h4>
+        <input type="text" id="itemNameEn" placeholder="Item name (English)" data-i18n-placeholder="item_name_ph_en">
+        <textarea id="itemDescEn" rows="2" placeholder="Description (English)" data-i18n-placeholder="desc_ph_en" style="margin-top:0.5rem;"></textarea>
+      </div>
+      <div class="language-section">
+        <h4>🏴󠁧󠁢󠁫󠁤󠁿 Kurdish</h4>
+        <input type="text" id="itemNameKu" placeholder="ناوی خواردن (کوردی)" data-i18n-placeholder="item_name_ph_ku">
+        <textarea id="itemDescKu" rows="2" placeholder="پێناسە (کوردی)" data-i18n-placeholder="desc_ph_ku" style="margin-top:0.5rem;"></textarea>
+      </div>
+      <div class="language-section">
+        <h4>💰 Prices</h4>
+        <div class="price-row">
+          <div class="form-group"><input type="text" id="itemPriceEn" placeholder="Price (English, e.g., $14.90)" data-i18n-placeholder="price_ph_en"></div>
+          <div class="form-group"><input type="text" id="itemPriceKu" placeholder="نرخ (کوردی، وەک ١٤,٩٠ دۆلار)" data-i18n-placeholder="price_ph_ku"></div>
+        </div>
+      </div>
+      <div class="form-group" id="sizeGroup" style="display:none;">
+        <select id="itemSize"><option value="">No size</option><option value="quarter">¼ Bottle</option><option value="full">Full Bottle</option></select>
+        <small data-i18n="size_note">Select bottle size for spirits</small>
+      </div>
+      <div class="form-group">
+        <label data-i18n="upload_photo">📸 Photo:</label>
+        <input type="file" id="itemImageFile" accept="image/*">
+      </div>
+      <button id="addItemBtn" class="btn-primary"><i class="fas fa-plus-circle"></i> <span data-i18n="add_item_btn">Add to Menu</span></button>
+    </div>
+
+    <footer><p>🎭 The Artist Club — Where tradition meets artistry. 🥩🍸</p></footer>
+  </div>
+</div>
+<button id="secretAdminBtn" class="secret-admin-btn" title="Owner access"><i class="fas fa-lock"></i></button>
+
+<script>
+  const translations = {
+    en: {
+      tagline: "Kurdish Flavors • Grill • Premium Spirits",
+      admin_panel: "🎨 Owner Panel",
+      add_new_item: "➕ Add New Item",
+      add_item_btn: "Add to Menu",
+      logout: "Logout",
+      item_name_ph_en: "Item name (English)",
+      desc_ph_en: "Description (English)",
+      item_name_ph_ku: "Item name (Kurdish)",
+      desc_ph_ku: "Description (Kurdish)",
+      price_ph_en: "Price (English, e.g., $14.90)",
+      price_ph_ku: "Price (Kurdish, e.g., ١٤,٩٠ دۆلار)",
+      upload_photo: "📸 Upload Photo:",
+      size_note: "Select bottle size for spirits",
+      delete_item: "Delete",
+      no_items: "No items in this category.",
+      size_quarter: "¼ Bottle",
+      size_full: "Full Bottle",
+      cat_all: "All",
+      cat_main: "Main dishes",
+      cat_side: "Side dishes",
+      cat_vegetables: "Vegetables",
+      cat_salad: "Salad",
+      cat_kurdish: "Kurdish food",
+      cat_grill: "Grill",
+      cat_whiskey: "Whiskey",
+      cat_gin: "Gin",
+      cat_beer: "Beer",
+      cat_wine: "Wine",
+      cat_vodka: "Vodka",
+      cat_araq: "Araq",
+      cat_hookah: "Hookah",
+      cat_juice: "Juice"
+    },
+    ku: {
+      tagline: "چێشتی کوردی • گریل • مشروبات",
+      admin_panel: "پانێڵی خاوەن",
+      add_new_item: "➕ زیادکردنی بەرهەمی نوێ",
+      add_item_btn: "زیادکردن",
+      logout: "دەرچوون",
+      item_name_ph_en: "ناوی خواردن (ئینگلیزی)",
+      desc_ph_en: "پێناسە (ئینگلیزی)",
+      item_name_ph_ku: "ناوی خواردن (کوردی)",
+      desc_ph_ku: "پێناسە (کوردی)",
+      price_ph_en: "نرخ (ئینگلیزی، وەک $14.90)",
+      price_ph_ku: "نرخ (کوردی، وەک ١٤,٩٠ دۆلار)",
+      upload_photo: "📸 وێنە باربکە:",
+      size_note: "قەبارەی بوتڵ دیاری بکە",
+      delete_item: "سڕینەوە",
+      no_items: "هیچ بەرهەمێک لەم پۆلەدا نییە.",
+      size_quarter: "١/٤ بوتڵ",
+      size_full: "بوتڵی تەواو",
+      cat_all: "هەموو",
+      cat_main: "خواردنی سەرەکی",
+      cat_side: "مقەبیلات",
+      cat_vegetables: "سەوزەوات",
+      cat_salad: "زەڵاتە",
+      cat_kurdish: "خواردنی کوردی",
+      cat_grill: "گریل",
+      cat_whiskey: "ویسکی",
+      cat_gin: "جین",
+      cat_beer: "بیرە",
+      cat_wine: "شەراب",
+      cat_vodka: "ڤۆدکا",
+      cat_araq: "عارەق",
+      cat_hookah: "نێرگەلە",
+      cat_juice: "شەربەت"
+    }
+  };
+
+  const categoryOrder = ["all","main","side","vegetables","salad","kurdish","grill","whiskey","gin","beer","wine","vodka","araq","hookah","juice"];
+  let currentLang = "en";
+  let currentCategory = "all";
+  let currentSizeFilter = "all";
+  let adminLoggedIn = false;
+  let menuItems = [];
+
+  function createDefaultItem(id, category, nameEn, nameKu, descEn, descKu, priceEn, priceKu, image, size = "") {
+    return { id, category, names: { en: nameEn, ku: nameKu }, descriptions: { en: descEn, ku: descKu }, prices: { en: priceEn, ku: priceKu }, image, size };
+  }
+
+  const defaultItemsRaw = [
+    ["m1","main","Grilled Lamb Chops","گۆشتی بەرەی برژاو","Marinated with herbs, served with rice","بە بەهارات، لەگەڵ برنج","$28.90","٢٨,٩٠ دۆلار","https://picsum.photos/id/108/300/180"],
+    ["m2","main","Chicken Shawarma Plate","شاورمای مریشک","Tender chicken, garlic sauce, fries","مریشکی نەرم، سەس تۆم، فەرەنسە","$15.90","١٥,٩٠ دۆلار","https://picsum.photos/id/106/300/180"],
+    ["s1","side","Spicy Potatoes","پەتاتەی تیژ","Crispy with herbs","برژاو لەگەڭ بەهارات","$5.50","٥,٥٠ دۆلار","https://picsum.photos/id/127/300/180"],
+    ["s2","side","Grilled Vegetables","ترەوەی برژاو","Zucchini, peppers, onion","کوسا، فلفل، پیاز","$6.90","٦,٩٠ دۆلار","https://picsum.photos/id/110/300/180"],
+    ["v1","vegetables","Grilled Asparagus","مارچووبی برژاو","With lemon butter","لەگەڵ کەرەی لیمۆ","$7.50","٧,٥٠ دۆلار","https://picsum.photos/id/130/300/180"],
+    ["v2","vegetables","Sautéed Mushrooms","قارچکی برژاو","Garlic & herbs","تۆم و بەهارات","$6.50","٦,٥٠ دۆلار","https://picsum.photos/id/96/300/180"],
+    ["sal1","salad","Fattoush","فتوش","Mixed greens, toasted pita, sumac","سەلاتی فتوش","$7.50","٧,٥٠ دۆلار","https://picsum.photos/id/127/300/180"],
+    ["sal2","salad","Tabbouleh","تەبوولە","Parsley, mint, bulgur, tomato","بەخدەن، نەعناع، بلگور، تەماتە","$6.90","٦,٩٠ دۆلار","https://picsum.photos/id/155/300/180"],
+    ["k1","kurdish","Kurdish Dolma","دۆڵمەی کوردی","Stuffed grape leaves, rice, herbs","پێچراوی گەپ، برنج، بەهارات","$14.90","١٤,٩٠ دۆلار","https://picsum.photos/id/155/300/180"],
+    ["k2","kurdish","Biryani (Kurdish style)","بیریانی کوردی","Spiced rice with lamb","برنجی بە بەهارات لەگەڵ گۆشتی بەرە","$16.90","١٦,٩٠ دۆلار","https://picsum.photos/id/157/300/180"],
+    ["g1","grill","Mixed Grill Platter","سەفرەی گریل","Adana, shish, chicken wings","ئادانا، شیش، باڵی مریشک","$34.90","٣٤,٩٠ دۆلار","https://picsum.photos/id/130/300/180"],
+    ["g2","grill","Grilled Salmon","سالمۆنی برژاو","Lemon butter sauce","سەسی کەرەی لیمۆ","$24.50","٢٤,٥٠ دۆلار","https://picsum.photos/id/133/300/180"],
+    ["w1","whiskey","Johnnie Walker Black","جۆنی وۆکەر بلاک","12yr blended scotch","سکۆتچی تێکەڵاو ١٢ ساڵ","$45.00","٤٥,٠٠ دۆلار","https://picsum.photos/id/124/300/180","full"],
+    ["w2","whiskey","Jack Daniel's","جاک دانیێڵ","Tennessee whiskey","ویسکی تێنێسی","$14.00","١٤,٠٠ دۆلار","https://picsum.photos/id/169/300/180","quarter"],
+    ["gn1","gin","Bombay Sapphire","بۆمبای سەفایر","Premium gin","جینی پڕیمیۆم","$48.00","٤٨,٠٠ دۆلار","https://picsum.photos/id/155/300/180","full"],
+    ["gn2","gin","Gordon's","گۆردۆنز","Classic London dry","جینی کلاسیکی لەندەن","$22.00","٢٢,٠٠ دۆلار","https://picsum.photos/id/157/300/180","quarter"],
+    ["b1","beer","Heineken","هاینەکین","Bottle 330ml","بوتڵ ٣٣٠ مل","$6.00","٦,٠٠ دۆلار","https://picsum.photos/id/124/300/180"],
+    ["b2","beer","Local Ale","ئەیڵی ناوخۆیی","Draft","درافت","$5.00","٥,٠٠ دۆلار","https://picsum.photos/id/26/300/180"],
+    ["wi1","wine","Cabernet Sauvignon","کابێرنێت ساڤینیۆن","Chilean red","سوری سووری چیلی","$42.00","٤٢,٠٠ دۆلار","https://picsum.photos/id/29/300/180","full"],
+    ["wi2","wine","Sauvignon Blanc","ساڤینیۆن بلان","Crisp white","سپی تیژ","$24.00","٢٤,٠٠ دۆلار","https://picsum.photos/id/30/300/180","quarter"],
+    ["vodd1","vodka","Absolut","ئەبسۆلوت","Swedish vodka","ڤۆدکای سویدی","$38.00","٣٨,٠٠ دۆلار","https://picsum.photos/id/155/300/180","full"],
+    ["vodd2","vodka","Smirnoff","سمیرنۆف","Smooth","نەرم","$20.00","٢٠,٠٠ دۆلار","https://picsum.photos/id/157/300/180","quarter"],
+    ["a1","araq","Arak Razzouk","عارەق ڕەزووق","Anise spirit","ڕوحی یانسۆن","$45.00","٤٥,٠٠ دۆلار","https://picsum.photos/id/169/300/180","full"],
+    ["a2","araq","Arak El Massaya","عارەق المسایا","Triple distilled","سێ جار پاڵێوراو","$24.00","٢٤,٠٠ دۆلار","https://picsum.photos/id/124/300/180","quarter"],
+    ["h1","hookah","Double Apple","دوو سێو","Classic","کلاسیک","$22.00","٢٢,٠٠ دۆلار","https://picsum.photos/id/124/300/180"],
+    ["h2","hookah","Watermelon Mint","شوتی و نەعناع","Refreshing","تازەکەرەوە","$24.00","٢٤,٠٠ دۆلار","https://picsum.photos/id/26/300/180"],
+    ["j1","juice","Fresh Orange Juice","شەربەتی پڕتەقاڵ","Squeezed","تازە","$4.50","٤,٥٠ دۆلار","https://picsum.photos/id/20/300/180"],
+    ["j2","juice","Mint Lemonade","لەمۆناد نەعناع","Homemade","ماڵی","$5.00","٥,٠٠ دۆلار","https://picsum.photos/id/169/300/180"]
+  ];
+  const defaultItems = defaultItemsRaw.map(i => createDefaultItem(i[0],i[1],i[2],i[3],i[4],i[5],i[6],i[7],i[8],i[9]||""));
+
+  function loadItems() {
+    const stored = localStorage.getItem("artistclub_menu_v8");
+    if (stored) menuItems = JSON.parse(stored);
+    else menuItems = [...defaultItems];
+    saveItems();
+  }
+  function saveItems() { localStorage.setItem("artistclub_menu_v8", JSON.stringify(menuItems)); }
+
+  function addMenuItem(category, names, descriptions, prices, imageDataUrl, size="") {
+    const newId = Date.now()+"_"+Math.random().toString(36);
+    menuItems.push({ id:newId, category, names, descriptions, prices, image: imageDataUrl||"https://picsum.photos/id/30/300/180", size });
+    saveItems(); renderMenu();
+  }
+  function deleteItemById(id) { menuItems = menuItems.filter(i=>i.id!==id); saveItems(); renderMenu(); }
+
+  const alcoholCategories = ["whiskey","gin","vodka","wine","araq"];
+  function isAlcoholCategory(cat) { return alcoholCategories.includes(cat); }
+
+  function renderMenu() {
+    let filtered = menuItems;
+    if (currentCategory !== "all") filtered = filtered.filter(i=>i.category===currentCategory);
+    if (currentSizeFilter !== "all" && isAlcoholCategory(currentCategory)) filtered = filtered.filter(i=>i.size===currentSizeFilter);
+    const container = document.getElementById("menuContainer");
+    if (filtered.length===0) { container.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2rem;"><i class="fas fa-utensils"></i> ${translations[currentLang].no_items}</div>`; return; }
+    container.innerHTML = filtered.map(item => {
+      let price = item.prices[currentLang] || item.prices.en;
+      return `<div class="menu-card"><img class="card-img" src="${item.image}" onerror="this.src='https://picsum.photos/id/145/300/180'"><div class="card-content"><div class="card-title"><span>${escapeHtml(item.names[currentLang]||item.names.en)}</span><span class="price">${escapeHtml(price)}</span></div><div class="desc">${escapeHtml(item.descriptions[currentLang]||item.descriptions.en)}</div><div class="meta"><span class="category-badge">${getCategoryTranslation(item.category)}</span>${item.size?`<span class="size-badge">${getSizeTranslation(item.size)}</span>`:''}</div>${adminLoggedIn?`<button class="admin-delete" data-id="${item.id}"><i class="fas fa-trash-alt"></i> ${translations[currentLang].delete_item}</button>`:''}</div></div>`;
+    }).join('');
+    if (adminLoggedIn) document.querySelectorAll('.admin-delete').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();deleteItemById(btn.dataset.id);}));
+  }
+  function getCategoryTranslation(cat) { const m={main:"cat_main",side:"cat_side",vegetables:"cat_vegetables",salad:"cat_salad",kurdish:"cat_kurdish",grill:"cat_grill",whiskey:"cat_whiskey",gin:"cat_gin",beer:"cat_beer",wine:"cat_wine",vodka:"cat_vodka",araq:"cat_araq",hookah:"cat_hookah",juice:"cat_juice"}; return translations[currentLang][m[cat]]||cat; }
+  function getSizeTranslation(s) { if(s==="quarter") return translations[currentLang].size_quarter; if(s==="full") return translations[currentLang].size_full; return ""; }
+  function escapeHtml(str) { return str.replace(/[&<>]/g,function(m){if(m==='&')return'&amp;';if(m==='<')return'&lt;';if(m==='>')return'&gt;';return m;}); }
+
+  function buildCategoryButtons() {
+    const container = document.getElementById("categoryFilters");
+    container.innerHTML = "";
+    categoryOrder.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = "cat-btn" + (cat===currentCategory?" active":"");
+      btn.setAttribute("data-cat",cat);
+      btn.innerText = cat==="all"?translations[currentLang].cat_all:translations[currentLang][`cat_${cat}`];
+      btn.addEventListener("click",()=>{ document.querySelectorAll(".cat-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); currentCategory=cat; updateSubfilterVisibility(); renderMenu(); });
+      container.appendChild(btn);
+    });
+  }
+
+  function updateSubfilterVisibility() {
+    const container = document.getElementById("subFilterContainer");
+    if (isAlcoholCategory(currentCategory)) { container.classList.add("show"); currentSizeFilter="all"; document.querySelectorAll('.sub-btn').forEach(b=>b.classList.remove('active')); document.querySelector('.sub-btn[data-size="all"]').classList.add('active'); renderMenu(); }
+    else { container.classList.remove("show"); currentSizeFilter="all"; renderMenu(); }
+  }
+
+  function setupSubFilters() {
+    document.querySelectorAll('.sub-btn').forEach(btn=>btn.addEventListener('click',()=>{ if(!isAlcoholCategory(currentCategory)) return; document.querySelectorAll('.sub-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); currentSizeFilter=btn.dataset.size; renderMenu(); }));
+  }
+
+  function applyLanguage() {
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(translations[currentLang][k])el.innerText=translations[currentLang][k];});
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const k=el.getAttribute('data-i18n-placeholder');if(translations[currentLang][k])el.placeholder=translations[currentLang][k];});
+    document.querySelectorAll('.cat-btn').forEach(btn=>{const cat=btn.dataset.cat;btn.innerText=cat==="all"?translations[currentLang].cat_all:translations[currentLang][`cat_${cat}`];});
+    const catSelect = document.getElementById('itemCategory');
+    if(catSelect){ const val=catSelect.value; catSelect.innerHTML=""; categoryOrder.filter(c=>c!=="all").forEach(cat=>{const opt=document.createElement("option");opt.value=cat;opt.innerText=translations[currentLang][`cat_${cat}`];catSelect.appendChild(opt);}); catSelect.value=val; }
+    document.querySelectorAll('.sub-btn').forEach(btn=>{const s=btn.dataset.size;if(s==="all")btn.innerText=translations[currentLang].cat_all;else if(s==="quarter")btn.innerText=translations[currentLang].size_quarter;else if(s==="full")btn.innerText=translations[currentLang].size_full;});
+    const sizeSelect = document.getElementById('itemSize');
+    if(sizeSelect){ for(let i=0;i<sizeSelect.options.length;i++){ const v=sizeSelect.options[i].value; if(v==="quarter")sizeSelect.options[i].text=translations[currentLang].size_quarter; else if(v==="full")sizeSelect.options[i].text=translations[currentLang].size_full; } }
+    renderMenu();
+  }
+
+  function showLoginModal() {
+    const modal = document.createElement('div'); modal.className='login-modal';
+    modal.innerHTML=`<div class="modal-card"><h3>🔐 Owner Access</h3><div class="form-group"><input type="text" id="loginUsername" placeholder="Username"></div><div class="form-group"><input type="password" id="loginPassword" placeholder="Password"></div><button id="submitLoginBtn" class="btn-primary">Login</button><button id="closeModalBtn" class="btn-primary">Cancel</button><div id="loginError" style="margin-top:0.7rem;color:#e07a42;"></div></div>`;
+    document.body.appendChild(modal);
+    const submit=()=>{ if(document.getElementById('loginUsername').value==="Rawa" && document.getElementById('loginPassword').value==="0503"){ adminLoggedIn=true; document.getElementById('adminPanel').style.display='block'; modal.remove(); renderMenu(); } else document.getElementById('loginError').innerText="Invalid credentials"; };
+    modal.querySelector('#submitLoginBtn').onclick=submit;
+    modal.querySelector('#closeModalBtn').onclick=()=>modal.remove();
+    modal.querySelector('#loginPassword').addEventListener('keypress',e=>{if(e.key==='Enter')submit();});
+  }
+  function logoutAdmin() { adminLoggedIn=false; document.getElementById('adminPanel').style.display='none'; renderMenu(); }
+
+  function toggleSizeField() { const cat=document.getElementById('itemCategory').value; document.getElementById('sizeGroup').style.display=alcoholCategories.includes(cat)?'block':'none'; }
+  function getImageDataUrl(file){ return new Promise(resolve=>{ if(!file) resolve(null); const r=new FileReader(); r.onload=e=>resolve(e.target.result); r.readAsDataURL(file); }); }
+
+  // Export/Import handlers
+  function exportMenu() {
+    const dataStr = JSON.stringify(menuItems, null, 2);
+    const blob = new Blob([dataStr], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `artistclub_menu_${new Date().toISOString().slice(0,19)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  function importMenu(file) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (Array.isArray(imported)) {
+          menuItems = imported;
+          saveItems();
+          renderMenu();
+          alert("Menu imported successfully!");
+        } else alert("Invalid file format");
+      } catch(err) { alert("Error parsing file"); }
+    };
+    reader.readAsText(file);
+  }
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    loadItems();
+    buildCategoryButtons();
+    setupSubFilters();
+    applyLanguage();
+
+    document.getElementById('secretAdminBtn').addEventListener('click',()=>{ if(adminLoggedIn) logoutAdmin(); else showLoginModal(); });
+    document.getElementById('logoutAdminBtn')?.addEventListener('click',logoutAdmin);
+    document.getElementById('itemCategory').addEventListener('change',toggleSizeField);
+    document.getElementById('addItemBtn').addEventListener('click',async()=>{
+      if(!adminLoggedIn) return;
+      const category=document.getElementById('itemCategory').value;
+      const names={ en:document.getElementById('itemNameEn').value, ku:document.getElementById('itemNameKu').value };
+      const descriptions={ en:document.getElementById('itemDescEn').value, ku:document.getElementById('itemDescKu').value };
+      const prices={ en:document.getElementById('itemPriceEn').value, ku:document.getElementById('itemPriceKu').value };
+      const size=alcoholCategories.includes(category)?document.getElementById('itemSize').value:"";
+      const file=document.getElementById('itemImageFile').files[0];
+      const imgData=file?await getImageDataUrl(file):null;
+      if((!names.en&&!names.ku)){alert("Please fill at least one name");return;}
+      if(!prices.en&&!prices.ku){alert("Please fill at least one price");return;}
+      addMenuItem(category,names,descriptions,prices,imgData,size);
+      document.getElementById('itemNameEn').value=''; document.getElementById('itemNameKu').value='';
+      document.getElementById('itemDescEn').value=''; document.getElementById('itemDescKu').value='';
+      document.getElementById('itemPriceEn').value=''; document.getElementById('itemPriceKu').value='';
+      document.getElementById('itemImageFile').value='';
+      if(alcoholCategories.includes(category)) document.getElementById('itemSize').value='';
+    });
+
+    document.getElementById('exportMenuBtn')?.addEventListener('click',exportMenu);
+    const importBtn=document.getElementById('importMenuBtn');
+    const importFileInput=document.getElementById('importFileInput');
+    importBtn?.addEventListener('click',()=>importFileInput.click());
+    importFileInput?.addEventListener('change',(e)=>{ if(e.target.files.length) importMenu(e.target.files[0]); e.target.value=''; });
+
+    document.querySelectorAll('.lang-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        currentLang=btn.dataset.lang;
+        applyLanguage();
+        document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        buildCategoryButtons();
+        document.querySelectorAll('.cat-btn').forEach(btn2=>{ btn2.addEventListener('click',()=>{ document.querySelectorAll(".cat-btn").forEach(b=>b.classList.remove("active")); btn2.classList.add("active"); currentCategory=btn2.dataset.cat; updateSubfilterVisibility(); renderMenu(); }); });
+        updateSubfilterVisibility();
+        renderMenu();
+      });
+      if(btn.dataset.lang==='en') btn.classList.add('active');
+    });
+
+    updateSubfilterVisibility();
+    renderMenu();
+    toggleSizeField();
+  });
+</script>
+</body>
+</html>
